@@ -1,0 +1,391 @@
+---
+title: "Economic and Spatial Dynamics of Late Medieval and Early Modern Basel’s Property Market"
+subtitle: "A Digital Replication and Extension"
+author: "Ismail Prada Ziegler"
+institute: "University of Basel"
+date: "March 27, 2026"
+format: 
+  revealjs:
+    width: 1920
+    height: 1080
+    margin: 0.05
+    theme: serif
+    self-contained: false
+    preview-links: true
+    css: styles.css
+    title-slide-attributes:
+      data-background-image: "muensterplan.jpg"
+      data-background-size: "cover"
+      data-background-opacity: "0.8"
+jupyter: basel-project
+editor:
+  render-on-save: true
+---
+
+# The *Handwerksregiment* by Hans Füglister
+
+## Socio-Economic & Topographic Analysis
+
+:::: {.columns}
+
+::: {.column width="50%"}
+![Average Sales per Guild](fueglister_img/fueglister_kaeufe.png){width="100%"}
+:::
+
+::: {.column width="50%"}
+![Mapping of Traders and Moneychangers in Basel](fueglister_img/fueglister_plan.png){width="100%"}
+:::
+
+::::
+
+## The Historical Land Records of Basel
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+* Over 200,000 register cards
+* Curated and digitized by the State Archive of Basel-Stadt
+* Two collection phases: 1895-1935 and 1968-1977
+    * Pre-1800s are almost all from first phase
+* One dossier per address (based on adresses in 1862)
+* Content describes:
+    * Property and Rent Purchases
+    * Rent Rolls
+    * Legal Proceedings
+    * Property Seizures
+
+:::
+
+::: {.column width="50%"}
+![](fueglister_img/hgb.jpg){width="100%"}
+:::
+
+::::
+
+## An Enormous Amount of Work
+
+![Number of Sources per 5 Years](fueglister_img/fueglister_quellen.png)
+
+::: {.callout-note}
+200,000 documents to look through - 3,000 to read more closely!
+:::
+
+# *Economies of Space. Practices, Discourses and Actors on the Basel Real Estate Market (1400-1700)*
+
+## Information Extraction Pipeline
+
+:::: {.columns}
+::: {.column width="45%"}
+### 1. Automated Text Recognition
+![](images/transkribus_logo.jpg)
+
+<br>
+
+### 2. BeNASch Data Model
+![](images/annotation_example.png){style="border: 1px solid #ddd; box-shadow: 5px 5px 15px rgba(0,0,0,0.1);"}
+
+:::
+
+::: {.column width="10%"}
+:::
+
+::: {.column width="45%"}
+
+### 3. Automated Information Extraction
+
+* Entity Recognition
+* Event Trigger & Argument Recognition
+* Aggregation & Normalization
+
+### 4. Structured XML
+```xml
+<document id="50232" property_purchase_case="1" dues_case="6">
+  <metadata id="50232" dossier="HGB_1_002_023" pages="16" year="1512.0" text="Herman Gerwer der Hafner, verkauft an das gotshus Maria&#10;Magd. anden Steinen, das Hus &amp; Hofstat genant zum roten Juden&#10;mit dem Höflin darhinder, in Eschemervorstatt an dem Hus kleinen&#10;Nidon zu einer, u. Fritz Müller des brotbecken hus zur andern&#10;siten gelegen, ist frei, sum 160 fl." language="german" imagelinks="https://files.transkribus.eu/Get?id=VFNZMSMJROMYZDDCAIZACXPV&amp;fileType=view" source="Gerichtsarchiv" db_id="6f557b11-ab13-4c4a-a8b8-f5695cc22f8d_20251008"/>
+  <text>
+    <token token_id="0">Herman</token>
+    <token token_id="1">Gerwer</token>
+    <token token_id="2">der</token>
+    <token token_id="3">Hafner</token>
+    <token token_id="4">,</token>
+    <token token_id="5">verkauft</token>
+    <token token_id="6">an</token>
+    <token token_id="7">das</token>
+    <token token_id="8">gotshus</token>
+    <token token_id="9">Maria</token>
+    <token token_id="10">Magd</token>
+    <token token_id="11">.</token>
+    <token token_id="12">anden</token>
+    <token token_id="13">Steinen</token>
+    <token token_id="14">,</token>
+    <token token_id="15">das</token>
+    <token token_id="16">Hus</token>
+    <token token_id="17">&amp;</token>
+    <token token_id="18">Hofstat</token>
+    <token token_id="19">genant</token>
+    <token token_id="20">zum</token>
+    <token token_id="21">roten</token>
+    <token token_id="22">Juden</token>
+    <token token_id="23">mit</token>
+    <token token_id="24">dem</token>
+    <token token_id="25">Höflin</token>
+    <token token_id="26">darhinder</token>
+    <token token_id="27">,</token>
+    <token token_id="28">in</token>
+    <token token_id="29">Eschemervorstatt</token>
+    <token token_id="30">an</token>
+    <token token_id="31">dem</token>
+    <token token_id="32">Hus</token>
+    <token token_id="33">kleinen</token>
+    <token token_id="34">Nidon</token>
+    <token token_id="35">zu</token>
+    <token token_id="36">einer</token>
+    <token token_id="37">,</token>
+    <token token_id="38">u</token>
+    <token token_id="39">.</token>
+    <token token_id="40">Fritz</token>
+    <token token_id="41">Müller</token>
+    <token token_id="42">des</token>
+    <token token_id="43">brotbecken</token>
+    <token token_id="44">hus</token>
+    <token token_id="45">zur</token>
+    <token token_id="46">andern</token>
+    <token token_id="47">siten</token>
+    <token token_id="48">gelegen</token>
+    <token token_id="49">,</token>
+    <token token_id="50">ist</token>
+    <token token_id="51">frei</token>
+    <token token_id="52">,</token>
+    <token token_id="53">sum</token>
+    <token token_id="54">160</token>
+    <token token_id="55">fl</token>
+    <token token_id="56">.</token>
+  </text>
+  <spans>
+    <span id="0" start="0" end="3" confidence="0.9991280287504196" text="Herman Gerwer der Hafner" element="reference" class="per">
+      <span id="5" start="0" end="1" confidence="0.9999988079071045" text="Herman Gerwer" element="head" class="nam"/>
+      <span id="6" start="2" end="3" confidence="0.999854177236557" text="der Hafner" element="appo" class="per">
+        <span id="7" start="3" end="3" confidence="0.9999954700469971" text="Hafner" element="head" class="occ" norm="hafner" OhdAB_link=""/>
+      </span>
+    </span>
+    <span id="1" start="5" end="5" confidence="0.9999109506607056" text="verkauft" element="trigger" class="transaction"/>
+    <span id="2" start="7" end="13" confidence="0.9937581675393241" text="das gotshus Maria Magd . anden Steinen" element="reference" class="org">
+      <span id="8" start="8" end="11" confidence="0.9991392195224762" text="gotshus Maria Magd ." element="head" class="nam" norm="unk" norm_confidence="1.0"/>
+      <span id="9" start="12" end="13" confidence="0.6237617433071136" text="anden Steinen" element="attr" class="loc">
+        <span id="10" start="12" end="13" confidence="0.8175398707389832" text="anden Steinen" element="reference" class="loc">
+          <span id="11" start="13" end="13" confidence="0.9993447661399841" text="Steinen" element="head" class="type"/>
+        </span>
+      </span>
+    </span>
+    <span id="3" start="15" end="51" confidence="0.9788892832962243" text="das Hus &amp; Hofstat genant zum roten Juden mit dem Höflin darhinder , in Eschemervorstatt an dem Hus kleinen Nidon zu einer , u . Fritz Müller des brotbecken hus zur andern siten gelegen , ist frei" element="reference" class="loc">
+      <span id="12" start="16" end="18" confidence="0.9999539454778036" text="Hus &amp; Hofstat" element="head" class="type" property_type_norm="Haus|Hofstatt"/>
+      <span id="13" start="20" end="22" confidence="0.99945467710495" text="zum roten Juden" element="appo" class="loc">
+        <span id="17" start="20" end="22" confidence="0.9989269971847534" text="zum roten Juden" element="head" class="alias"/>
+      </span>
+      <span id="14" start="23" end="26" confidence="0.8530625775456429" text="mit dem Höflin darhinder" element="attr" class="comp">
+        <span id="18" start="24" end="25" confidence="0.9783149361610413" text="dem Höflin" element="reference" class="loc">
+          <span id="19" start="25" end="25" confidence="0.9997968077659607" text="Höflin" element="head" class="type" property_type_norm="Hof"/>
+        </span>
+      </span>
+      <span id="15" start="28" end="48" confidence="0.9922287464141846" text="in Eschemervorstatt an dem Hus kleinen Nidon zu einer , u . Fritz Müller des brotbecken hus zur andern siten gelegen" element="attr" class="loc">
+        <span id="20" start="29" end="29" confidence="0.9997362494468689" text="Eschemervorstatt" element="reference" class="loc">
+          <span id="23" start="29" end="29" confidence="0.9999775886535645" text="Eschemervorstatt" element="head" class="type"/>
+        </span>
+        <span id="21" start="31" end="34" confidence="0.9484573751688004" text="dem Hus kleinen Nidon" element="reference" class="loc">
+          <span id="24" start="32" end="34" confidence="0.9997674624125162" text="Hus kleinen Nidon" element="head" class="type"/>
+        </span>
+        <span id="22" start="40" end="44" confidence="0.9166870236396789" text="Fritz Müller des brotbecken hus" element="reference" class="loc">
+          <span id="26" start="44" end="44" confidence="0.9999841451644897" text="hus" element="head" class="type"/>
+          <span id="25" start="40" end="43" confidence="0.9967152625322342" text="Fritz Müller des brotbecken" element="attr" class="owner">
+            <span id="27" start="40" end="43" confidence="0.9997036308050156" text="Fritz Müller des brotbecken" element="reference" class="per">
+              <span id="28" start="40" end="41" confidence="0.9998142719268799" text="Fritz Müller" element="head" class="nam"/>
+              <span id="29" start="42" end="43" confidence="0.9986487925052643" text="des brotbecken" element="appo" class="per">
+                <span id="30" start="43" end="43" confidence="0.9998940229415894" text="brotbecken" element="head" class="occ" norm="brotbäcker" OhdAB_link="https://database.factgrid.de/wiki/Item:Q673053"/>
+              </span>
+            </span>
+          </span>
+        </span>
+      </span>
+      <span id="16" start="50" end="51" confidence="0.9992857277393341" text="ist frei" element="attr" class="tax"/>
+    </span>
+    <span id="4" start="54" end="56" confidence="0.999874989191691" text="160 fl ." element="value" class="money" norm="160.0 Gulden"/>
+  </spans>
+  <relations/>
+  <eventGroups>
+    <eventGroup event_id="0" ref="" class="property-purchase" start="5" end="48" type="event" case="1">
+      <trigger start="5" end="5" text="verkauft" confidence="0.9037845134735107" ref="1"/>
+      <event event_id="0.0">
+        <role ref="0" text="Herman Gerwer der Hafner" role="seller" confidence="0.997007429599762"/>
+        <role ref="2" text="das gotshus Maria Magd . anden Steinen" role="buyer" confidence="0.9994157552719116"/>
+        <role ref="3" text="das Hus &amp; Hofstat genant zum roten Juden mit dem Höflin darhinder , in Eschemervorstatt an dem Hus kleinen Nidon zu einer , u . Fritz Müller des brotbecken hus zur andern siten gelegen , ist frei" role="property" confidence="0.9723532199859619"/>
+        <role ref="4" text="160 fl ." role="price" confidence="0.9998626708984375"/>
+      </event>
+    </eventGroup>
+    <eventGroup event_id="1" class="topological" start="12" end="48" ref="9" type="state">
+      <event event_id="1.0">
+        <role role="location-a" ref="2" text="das gotshus Maria Magd . anden Steinen"/>
+        <role role="location-b" ref="10" text="anden Steinen"/>
+      </event>
+    </eventGroup>
+    <eventGroup event_id="2" class="part_whole" start="23" end="48" ref="14" type="state">
+      <event event_id="2.0">
+        <role role="whole" ref="3" text="das Hus &amp; Hofstat genant zum roten Juden mit dem Höflin darhinder , in Eschemervorstatt an dem Hus kleinen Nidon zu einer , u . Fritz Müller des brotbecken hus zur andern siten gelegen , ist frei"/>
+        <role role="part" ref="18" text="dem Höflin"/>
+      </event>
+    </eventGroup>
+    <eventGroup event_id="3" class="topological" start="28" end="48" ref="15" type="state">
+      <event event_id="3.0">
+        <role role="location-a" ref="3" text="das Hus &amp; Hofstat genant zum roten Juden mit dem Höflin darhinder , in Eschemervorstatt an dem Hus kleinen Nidon zu einer , u . Fritz Müller des brotbecken hus zur andern siten gelegen , ist frei"/>
+        <role role="location-b" ref="20" text="Eschemervorstatt"/>
+        <role role="location-b" ref="21" text="dem Hus kleinen Nidon"/>
+        <role role="location-b" ref="22" text="Fritz Müller des brotbecken hus"/>
+      </event>
+    </eventGroup>
+    <eventGroup event_id="4" class="ownership" start="40" end="43" ref="25" type="state">
+      <event event_id="4.0">
+        <role role="property" ref="22" text="Fritz Müller des brotbecken hus"/>
+        <role role="owner" ref="27" text="Fritz Müller des brotbecken"/>
+      </event>
+    </eventGroup>
+  </eventGroups>
+</document>
+```
+
+:::
+::::
+
+## Core Factoids {background-image="./images/annotated_register.png"}
+
+* Seller (and Occupation)
+* Buyer (and Occupation)
+* Property
+* Dues Obligation
+* Price
+
+
+## Leading Questions
+
+* Can we find the same trends as Füglister?
+* How do these trends differ when we extend the timeframe?
+
+* How do we explore and present data in (digital) history?
+
+
+# Replicating Füglister
+
+## Filters & Blindspots
+
+* Only Property Transactions (no inheritance, etc.)
+* Exclude buildings for commercial use
+    * How are combined transactions handled?
+* How are transactions handled with multiple buyers / sellers?
+
+## Property Value Distribution
+
+:::: {.columns}
+:::{.column width="25%"}
+![](images/low_value_houses.png){style="rotate: 180deg;"}
+![](images/mid_houses.png){style="rotate: 180deg;"}
+![](images/high_value_houses.png){style="rotate: 180deg;"}
+:::
+:::{.column width="10%"}
+:::
+:::{.column width="65%"}
+
+<iframe src="viz/hauptwertklassen_2.html" loading="lazy" width="100%" height="1000px" style="border:none;"></iframe>
+
+:::
+::::
+
+## Price-Dues Comparison by Occupational Group
+
+:::: {.columns}
+:::{.column width="45%"}
+![](images/price_rent_comp.png){style="width: 100%;"}
+:::
+
+:::{.column width="55%"}
+
+<iframe src="viz/occupations_by_rent_and_price.html" loading="lazy" width="100%" height="1000px" style="border:none;"></iframe>
+
+:::
+::::
+
+## Property Values Per Occupational Group
+
+<iframe src="viz/socioeconomic_ladder_1530.html" loading="lazy" width="100%" height="1000px" style="border:none;"></iframe>
+
+# Extending the Time Frame
+
+## Source Distribution
+
+<iframe src="viz/yearly_transaction_volume.html" loading="lazy" width="100%" height="1000px" style="border:none;"></iframe>
+
+## House Prices (Mean) and Dues Over Time
+
+<iframe src="viz/prices_and_dues_highlighted.html" loading="lazy" width="100%" height="1000px" style="border:none;"></iframe>
+
+## House Prices (Median) and Significant Shifts
+
+<iframe src="viz/price_distribution_median.html" loading="lazy" width="100%" height="1000px" style="border:none;"></iframe>
+
+
+## Market Development: Market Activity Map
+
+<iframe 
+src="viz/master_interactive_map.html" 
+loading="lazy" 
+width="100%" 
+height="1000px" 
+style="border: 2px solid #ccc; border-radius: 8px; overflow:visible;"
+allowfullscreen>
+</iframe>
+
+## Market Development: Property Value Map
+
+<iframe 
+src="viz/master_price_map.html" 
+loading="lazy" 
+width="100%" 
+height="1000px" 
+style="border: 2px solid #ccc; border-radius: 8px; overflow:visible;"
+allowfullscreen>
+</iframe>
+
+
+## Around the Council: Activity By Actors
+
+![](viz/actor_market_activity.png)
+
+
+## Occupations x Property Value (50yr smoothing)
+
+<iframe 
+src="viz/mobility_dashboard_complete.html" 
+loading="lazy" 
+width="100%" 
+height="800px" 
+style="border: 2px solid #ccc; border-radius: 8px; overflow:visible;"
+allowfullscreen>
+</iframe>
+
+## Conclusion & Discussion
+
+* We found very similar trends to Füglister
+* There are significant changes in the market, but it's difficult to pinpoint them
+
+<br>
+
+* What are "useful" ways to explore & present this kind of data?
+* What meaning do *non-significant* changes have for historical analysis and interpretation?
+
+
+## Literature & Sources
+
+* Füglister, H. (1981): Handwerksregiment. Untersuchungen und Materialien zur sozialen und politischen Struktur der Stadt Basel in der ersten Hälfte des 16. Jahrhunderts.
+
+* Staehelin, A. (1990). Das historische Grundbuch der Stadt Basel: seine Entstehung und Entwicklung. Jahresbericht des Staatsarchivs Basel-Stadt, 1990, pp. 20-28.
+
+* Link: [Staatsarchiv Basel-Stadt: Historisches Grundbuch](https://dls.staatsarchiv.bs.ch/de/orientierung/medien-und-formate/historisches-grundbuch/)
+
+* Link: [University of Basel, Department of History: Project Economies of Space](https://dg.philhist.unibas.ch/en/bereiche/mittelalter/forschung/oekonomien-des-raums/)
